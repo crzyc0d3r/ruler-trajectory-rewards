@@ -1,7 +1,6 @@
-# ruler-trajectory-rewards
+# Ranking agent trajectories with RULER
 
-A minimal, CPU-only numpy demo of **reward-free reinforcement
-fine-tuning for multi-step agents**: group-relative policy optimization
+A CPU-only NumPy demo of **reinforcement fine-tuning for multi-step agents**: group-relative policy optimization
 (GRPO-style) driven by a judge that *ranks whole trajectories* instead
 of a hand-written reward function — the core idea behind
 [RULER](https://github.com/OpenPipe/ART) (Relative Universal
@@ -49,14 +48,7 @@ reward.
 
 ## How the loop fits together
 
-```mermaid
-flowchart LR
-    P[policy.py<br/>softmax policy] -->|sample N rollouts| E[env.py<br/>lookup environment]
-    E -->|group of trajectories| J[judge.py<br/>rank: which attempt<br/>best achieved the goal?]
-    J -->|rank scores 0..1| A["group normalization<br/>(s - mean) / std"]
-    A -->|advantages| U[policy update:<br/>reinforce above-average,<br/>suppress below-average]
-    U --> P
-```
+![Ranking agent trajectories with RULER · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
