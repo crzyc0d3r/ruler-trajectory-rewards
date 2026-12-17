@@ -21,9 +21,10 @@ Two observations remove that bottleneck:
    the goal?" is reliable.
 2. **Group-relative optimization only consumes relative scores.** GRPO
    samples a group of attempts, normalizes scores within the group
-   (`(s - mean) / std`), and reinforces above-average behavior. Whether
-   the judge outputs 0.3/0.5/0.7 or 30/50/70 changes nothing — only the
-   ordering drives learning.
+   using $`A_i=(s_i-\mu)/\sigma`$, and reinforces above-average behavior.
+   Here $`\mu`$ and $`\sigma`$ are the group mean and standard deviation.
+   If $`\sigma`$ is below $`10^{-8}`$, all advantages are zero. Scaling scores
+   from 0.3/0.5/0.7 to 30/50/70 leaves the normalized advantages unchanged.
 
 So: sample a group of full agent trajectories, have a judge rank them,
 use the ranks as rewards. No labels, no reward engineering.
